@@ -16,6 +16,22 @@
   color: var(--muted);
 }
 
+.inner p {
+  line-height: 1.6;
+}
+
+.source {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 107, 26, 0.6);
+  text-underline-offset: 3px;
+  transition: color 0.25s;
+}
+
+.source:hover {
+  color: var(--accent);
+}
+
 .socials {
   display: flex;
   gap: 12px;

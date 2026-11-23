@@ -1,24 +1,27 @@
+/* framer-motion owns `transform` (x/y), so centering uses negative margins. */
 .dot {
   position: fixed;
   top: 0;
   left: 0;
   width: 8px;
   height: 8px;
+  margin: -4px 0 0 -4px;
   border-radius: 50%;
   background: var(--accent-2);
   pointer-events: none;
   z-index: 9999;
   mix-blend-mode: difference;
-  transform: translate(-50%, -50%);
 }
 
-.ring {
+.trail {
   position: fixed;
   top: 0;
   left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
   border-radius: 50%;
-  border: 1px solid var(--accent);
+  border: 1px solid rgba(255, 107, 26, 0.7);
   pointer-events: none;
   z-index: 9998;
-  transform: translate(-50%, -50%);
 }

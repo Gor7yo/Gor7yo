@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { GithubIcon } from "../ui/GithubIcon";
+import { ArrowUpRight, Download, Mail, MapPin, Phone } from "lucide-react";
+import type { ReactNode } from "react";
 import { languages, profile } from "../../data/resume";
+import { GithubIcon } from "../ui/GithubIcon";
+import { MagneticButton } from "../ui/MagneticButton";
+import { SectionHeading } from "../ui/SectionHeading";
 import styles from "./Contact.module.css";
 
 const fade = {
@@ -13,7 +16,14 @@ const fade = {
   },
 };
 
-const CONTACTS = [
+type ContactRow = {
+  icon: ReactNode;
+  label: string;
+  value: string;
+  href?: string;
+};
+
+const CONTACTS: ContactRow[] = [
   {
     icon: <Mail size={18} />,
     label: "Email",
@@ -29,94 +39,101 @@ const CONTACTS = [
   {
     icon: <GithubIcon size={18} />,
     label: "GitHub",
-    value: "github.com/Gor7yo",
+    value: `github.com/${profile.githubHandle}`,
     href: profile.github,
   },
-  { icon: <MapPin size={18} />, label: "Location", value: profile.location },
+  {
+    icon: <MapPin size={18} />,
+    label: "Location",
+    value: `${profile.location} · ${profile.relocation}`,
+  },
 ];
 
 export const Contact = () => (
-  <section id="contact" className="section">
+  <section id="contact" className="section" aria-labelledby="contact-title">
     <div className="container">
-      <motion.div
-        variants={fade}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: "-100px" }}
-      >
-        <h2 className="sectionTitle">
-          Get in <span className="textGradient">Touch</span>
-        </h2>
-        <p className="sectionSub">07 / Contact</p>
-      </motion.div>
+      <SectionHeading index="05" label="Contact" id="contact-title">
+        Get in <span className="textGradient">Touch</span>
+      </SectionHeading>
 
       <div className={styles.grid}>
         <motion.div
+          className={styles.cta}
+          variants={fade}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-60px" }}
+        >
+          <p className={styles.ctaLead}>Have a role or a project in mind?</p>
+          <p className={styles.ctaText}>
+            I can start within one month and I'm open to relocation. Email is the
+            fastest way to reach me.
+          </p>
+          <a className={styles.bigMail} href={`mailto:${profile.email}`}>
+            {profile.email}
+            <ArrowUpRight size={22} aria-hidden="true" />
+          </a>
+          <div className={styles.actions}>
+            <MagneticButton href={`mailto:${profile.email}`} variant="primary">
+              <Mail size={16} aria-hidden="true" /> Write an email
+            </MagneticButton>
+            <MagneticButton href={profile.cv.href} download={profile.cv.fileName}>
+              <Download size={16} aria-hidden="true" /> Download CV
+            </MagneticButton>
+          </div>
+
+          <div className={styles.langBlock}>
+            <h3 className={styles.langTitle}>Languages</h3>
+            <ul className={styles.langs}>
+              {languages.map((l) => (
+                <li key={l.lang} className={styles.lang}>
+                  <span>{l.lang}</span>
+                  <span className={styles.langLevel}>{l.level}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </motion.div>
+
+        <motion.ul
           className={styles.list}
           variants={fade}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ delay: 0.15 }}
         >
           {CONTACTS.map((c) => {
             const inner = (
               <>
-                <div className={styles.icon}>{c.icon}</div>
-                <div>
-                  <div className={styles.label}>{c.label}</div>
-                  <div className={styles.value}>{c.value}</div>
-                </div>
+                <span className={styles.icon} aria-hidden="true">
+                  {c.icon}
+                </span>
+                <span>
+                  <span className={styles.label}>{c.label}</span>
+                  <span className={styles.value}>{c.value}</span>
+                </span>
               </>
             );
-            return c.href ? (
-              <a
-                key={c.label}
-                className={styles.row}
-                href={c.href}
-                target={c.href.startsWith("http") ? "_blank" : undefined}
-                rel="noreferrer"
-              >
-                {inner}
-              </a>
-            ) : (
-              <div key={c.label} className={styles.row}>
-                {inner}
-              </div>
+            const external = c.href?.startsWith("http");
+            return (
+              <li key={c.label}>
+                {c.href ? (
+                  <a
+                    className={styles.row}
+                    href={c.href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  <div className={styles.row}>{inner}</div>
+                )}
+              </li>
             );
           })}
-        </motion.div>
-
-        <motion.div
-          className={styles.langBlock}
-          variants={fade}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          transition={{ delay: 0.15 }}
-        >
-          <div className={styles.langTitle}>Languages</div>
-          {languages.map((l, i) => (
-            <div key={l.lang} className={styles.lang}>
-              <div className={styles.langHead}>
-                <span>{l.lang}</span>
-                <span className={styles.langLevel}>{l.level}</span>
-              </div>
-              <div className={styles.track}>
-                <motion.div
-                  className={styles.bar}
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${l.pct}%` }}
-                  viewport={{ once: true }}
-                  transition={{
-                    delay: 0.2 + i * 0.1,
-                    duration: 1,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                />
-              </div>
-            </div>
-          ))}
-        </motion.div>
+        </motion.ul>
       </div>
     </div>
   </section>

@@ -1,7 +1,9 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Float, Stars, Icosahedron } from "@react-three/drei";
+import { Float, Icosahedron, Stars } from "@react-three/drei";
+import { useReducedMotion } from "framer-motion";
 import { Suspense, useRef } from "react";
 import * as THREE from "three";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { Particles } from "./Particles";
 
 const MouseParallax = () => {
@@ -60,21 +62,40 @@ const MouseParallax = () => {
   );
 };
 
-export const Scene = () => (
-  <Canvas
-    camera={{ position: [0, 0, 6], fov: 70 }}
-    style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}
-    dpr={[1, 2]}
-  >
-    <Suspense fallback={null}>
-      <ambientLight intensity={0.5} />
-      <pointLight position={[10, 10, 10]} color="#ff6b1a" intensity={2.5} />
-      <pointLight position={[-10, -10, -10]} color="#ffffff" intensity={1.2} />
+/**
+ * Decorative WebGL background. Loaded lazily after first paint (see App.tsx);
+ * lighter on small screens and frozen for prefers-reduced-motion.
+ */
+export default function Scene() {
+  const reduce = useReducedMotion();
+  const small = useMediaQuery("(max-width: 768px)");
 
-      <Stars radius={100} depth={50} count={3500} factor={4} fade speed={0.8} />
+  return (
+    <div className="sceneLayer" aria-hidden="true">
+      <Canvas
+        camera={{ position: [0, 0, 6], fov: 70 }}
+        dpr={[1, 1.5]}
+        frameloop={reduce ? "demand" : "always"}
+        gl={{ antialias: !small, powerPreference: "low-power" }}
+      >
+        <Suspense fallback={null}>
+          <ambientLight intensity={0.5} />
+          <pointLight position={[10, 10, 10]} color="#ff6b1a" intensity={2.5} />
+          <pointLight position={[-10, -10, -10]} color="#ffffff" intensity={1.2} />
 
-      <MouseParallax />
-      <Particles count={700} />
-    </Suspense>
-  </Canvas>
-);
+          <Stars
+            radius={100}
+            depth={50}
+            count={small ? 1500 : 3500}
+            factor={4}
+            fade
+            speed={0.8}
+          />
+
+          <MouseParallax />
+          <Particles count={small ? 300 : 700} />
+        </Suspense>
+      </Canvas>
+    </div>
+  );
+}

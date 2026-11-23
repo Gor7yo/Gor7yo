@@ -1,12 +1,7 @@
 import { motion } from "framer-motion";
+import { highlights } from "../../data/resume";
+import { SectionHeading } from "../ui/SectionHeading";
 import styles from "./About.module.css";
-
-const STATS = [
-  { value: "3+", label: "years commercial" },
-  { value: "1 mo", label: "to start" },
-  { value: "3", label: "languages" },
-  { value: "100%", label: "ready to relocate" },
-];
 
 const fade = {
   hidden: { opacity: 0, y: 40 },
@@ -17,56 +12,65 @@ const fade = {
   },
 };
 
+const AVAILABILITY = ["Open to work", "Can start within one month", "Open to relocation"];
+
 export const About = () => (
-  <section id="about" className="section">
+  <section id="about" className="section" aria-labelledby="about-title">
     <div className="container">
-      <motion.div
-        variants={fade}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: "-100px" }}
-      >
-        <h2 className="sectionTitle">
-          About <span className="textGradient">Me</span>
-        </h2>
-        <p className="sectionSub">01 / About</p>
-      </motion.div>
+      <SectionHeading index="01" label="About" id="about-title">
+        About <span className="textGradient">Me</span>
+      </SectionHeading>
 
       <div className={styles.grid}>
-        <motion.p
+        <motion.div
           className={styles.text}
           variants={fade}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-100px" }}
         >
-          I'm a <strong>Fullstack Developer</strong> with 3+ years of
-          commercial freelance experience building web applications
-          end-to-end, from requirements and architecture to{" "}
-          <strong>production deployment</strong>.
-          <br />
-          <br />I'm strong in{" "}
-          <strong>React/Next.js and TypeScript</strong> on the frontend and{" "}
-          <strong>Node.js/NestJS with PostgreSQL</strong> on the backend. Used
-          to owning projects solo, communicating directly with clients, and
-          delivering on deadlines. Looking to join a product team where I can
-          grow and take ownership of meaningful features.
-        </motion.p>
+          <p>
+            I'm a <strong>Fullstack Developer</strong> with 3+ years of commercial
+            freelance experience, building web applications end-to-end — from
+            requirements and architecture to <strong>production deployment</strong>.
+          </p>
+          <p>
+            I'm strongest in <strong>React / Next.js and TypeScript</strong> on the
+            frontend and <strong>Node.js / NestJS with PostgreSQL</strong> on the
+            backend. I'm used to owning projects solo, talking to clients directly
+            and delivering on deadlines.
+          </p>
+          <p>
+            Now I'm looking to join a product team where I can grow and take
+            ownership of meaningful features.
+          </p>
 
-        <motion.div
+          <ul className={styles.availability} aria-label="Availability">
+            {AVAILABILITY.map((a) => (
+              <li key={a}>
+                <span className={styles.check} aria-hidden="true" />
+                {a}
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+
+        <motion.ul
           className={styles.stats}
+          aria-label="Results from my work"
           variants={fade}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-100px" }}
         >
-          {STATS.map((s) => (
-            <div key={s.label} className={styles.stat}>
-              <div className={styles.statValue}>{s.value}</div>
-              <div className={styles.statLabel}>{s.label}</div>
-            </div>
+          {highlights.map((s) => (
+            <li key={s.label} className={styles.stat}>
+              {s.prefix && <span className={styles.statPrefix}>{s.prefix}</span>}
+              <span className={styles.statValue}>{s.value}</span>
+              <span className={styles.statLabel}>{s.label}</span>
+            </li>
           ))}
-        </motion.div>
+        </motion.ul>
       </div>
     </div>
   </section>

@@ -1,45 +1,44 @@
-import { motion } from "framer-motion";
-import { ArrowRight, MapPin, Mail } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
-import { MagneticButton } from "../ui/MagneticButton";
-import { GithubIcon } from "../ui/GithubIcon";
 import { profile } from "../../data/resume";
+import { GithubIcon } from "../ui/GithubIcon";
+import { MagneticButton } from "../ui/MagneticButton";
 import styles from "./Hero.module.css";
 
 const ROLES = [
   "Fullstack Developer",
   "React / Node.js / TypeScript",
   "Next.js / NestJS / PostgreSQL",
-];
+] as const;
 
-const useTypewriter = (words: string[], speed = 80, pause = 1500) => {
-  const [text, setText] = useState("");
-  const [i, setI] = useState(0);
-  const [del, setDel] = useState(false);
+const useTypewriter = (
+  words: readonly string[],
+  enabled: boolean,
+  speed = 70,
+  pause = 1600,
+) => {
+  const [state, setState] = useState({ i: 0, len: 0, del: false });
 
   useEffect(() => {
-    const word = words[i % words.length];
-    const timeout = setTimeout(
-      () => {
-        if (!del) {
-          const next = word.slice(0, text.length + 1);
-          setText(next);
-          if (next === word) setTimeout(() => setDel(true), pause);
-        } else {
-          const next = word.slice(0, text.length - 1);
-          setText(next);
-          if (next === "") {
-            setDel(false);
-            setI((v) => v + 1);
-          }
-        }
-      },
-      del ? speed / 2 : speed,
-    );
-    return () => clearTimeout(timeout);
-  }, [text, del, i, words, speed, pause]);
+    if (!enabled) return;
+    const word = words[state.i % words.length];
+    const atEnd = !state.del && state.len === word.length;
+    const atStart = state.del && state.len === 0;
+    const delay = atEnd ? pause : state.del ? speed / 2 : speed;
 
-  return text;
+    const t = setTimeout(() => {
+      setState((s) => {
+        if (atEnd) return { ...s, del: true };
+        if (atStart) return { i: s.i + 1, len: 0, del: false };
+        return { ...s, len: s.len + (s.del ? -1 : 1) };
+      });
+    }, delay);
+    return () => clearTimeout(t);
+  }, [state, enabled, words, speed, pause]);
+
+  if (!enabled) return words[0];
+  return words[state.i % words.length].slice(0, state.len);
 };
 
 const fade = {
@@ -56,88 +55,69 @@ const fade = {
 };
 
 export const Hero = () => {
-  const typed = useTypewriter(ROLES);
+  const reduce = useReducedMotion();
+  const typed = useTypewriter(ROLES, !reduce);
 
   return (
-    <section id="hero" className={styles.hero}>
+    <section id="hero" className={styles.hero} aria-labelledby="hero-title">
       <div className="container">
-        <div className={styles.inner}>
-          <motion.div
-            className={styles.badge}
-            variants={fade}
-            initial="hidden"
-            animate="show"
-            custom={0}
-          >
-            <span className={styles.dot} />
+        <motion.div className={styles.inner} initial="hidden" animate="show">
+          <motion.p className={styles.badge} variants={fade} custom={0}>
+            <span className={styles.dot} aria-hidden="true" />
             {profile.status}
-          </motion.div>
+          </motion.p>
 
           <motion.h1
+            id="hero-title"
             className={styles.title}
             variants={fade}
-            initial="hidden"
-            animate="show"
             custom={1}
           >
             <span>Hi, I'm</span>
             <span className="textGradient">{profile.name}</span>
           </motion.h1>
 
-          <motion.div
-            className={styles.role}
-            variants={fade}
-            initial="hidden"
-            animate="show"
-            custom={2}
-          >
-            {typed}
-            <span className={styles.cursor} />
-          </motion.div>
-
-          <motion.p
-            className={styles.summary}
-            variants={fade}
-            initial="hidden"
-            animate="show"
-            custom={3}
-          >
-            {profile.summary}
+          <motion.p className={styles.role} variants={fade} custom={2}>
+            <span className="visuallyHidden">
+              {profile.role} — {profile.stack}
+            </span>
+            <span aria-hidden="true">
+              {typed}
+              <span className={styles.cursor} />
+            </span>
           </motion.p>
 
-          <motion.div
-            className={styles.actions}
-            variants={fade}
-            initial="hidden"
-            animate="show"
-            custom={4}
-          >
+          <motion.p className={styles.summary} variants={fade} custom={3}>
+            {profile.heroLine}
+          </motion.p>
+
+          <motion.div className={styles.actions} variants={fade} custom={4}>
             <MagneticButton href="#projects" variant="primary">
-              View Projects <ArrowRight size={16} />
+              View projects <ArrowRight size={16} aria-hidden="true" />
             </MagneticButton>
-            <MagneticButton href={profile.github}>
+            <MagneticButton href={profile.cv.href} download={profile.cv.fileName}>
+              <Download size={16} aria-hidden="true" /> Download CV
+            </MagneticButton>
+            <MagneticButton href={profile.github} ariaLabel="GitHub profile (opens in a new tab)">
               <GithubIcon size={16} /> GitHub
             </MagneticButton>
           </motion.div>
 
-          <motion.div
-            className={styles.meta}
-            variants={fade}
-            initial="hidden"
-            animate="show"
-            custom={5}
-          >
-            <div className={styles.metaItem}>
-              <MapPin size={14} /> {profile.location}
-            </div>
-            <div className={styles.metaItem}>
-              <Mail size={14} /> {profile.email}
-            </div>
-          </motion.div>
-        </div>
+          <motion.ul className={styles.meta} variants={fade} custom={5}>
+            <li className={styles.metaItem}>
+              <MapPin size={14} aria-hidden="true" /> {profile.location} ·{" "}
+              {profile.relocation}
+            </li>
+            <li>
+              <a className={styles.metaItem} href={`mailto:${profile.email}`}>
+                <Mail size={14} aria-hidden="true" /> {profile.email}
+              </a>
+            </li>
+          </motion.ul>
+        </motion.div>
       </div>
 
-      <div className={styles.scrollHint}>
+      <div className={styles.scrollHint} aria-hidden="true">
         <span>SCROLL</span>
         <div className={styles.scrollLine} />
       </div>

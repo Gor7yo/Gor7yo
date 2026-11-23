@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gor7yo.vercel.app/sitemap.xml

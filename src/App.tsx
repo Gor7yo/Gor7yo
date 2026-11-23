@@ -1,34 +1,49 @@
-import { Scene } from "./components/three/Scene";
-import { CustomCursor } from "./components/ui/CustomCursor";
-import { Navbar } from "./components/layout/Navbar";
+import { MotionConfig } from "framer-motion";
+import { lazy, Suspense } from "react";
 import { Footer } from "./components/layout/Footer";
-import { Hero } from "./components/sections/Hero";
+import { Navbar } from "./components/layout/Navbar";
 import { About } from "./components/sections/About";
-import { Skills } from "./components/sections/Skills";
-import { Experience } from "./components/sections/Experience";
-import { Projects } from "./components/sections/Projects";
 import { Contact } from "./components/sections/Contact";
+import { Experience } from "./components/sections/Experience";
+import { Hero } from "./components/sections/Hero";
+import { Projects } from "./components/sections/Projects";
+import { Skills } from "./components/sections/Skills";
+import { CustomCursor } from "./components/ui/CustomCursor";
+import { ErrorBoundary } from "./components/ui/ErrorBoundary";
+import { useIdle } from "./hooks/useIdle";
 import { useLenis } from "./hooks/useLenis";
-import "./index.css";
+
+// three.js is ~2/3 of the bundle: keep it out of the critical path.
+const Scene = lazy(() => import("./components/three/Scene"));
 
 function App() {
   useLenis();
+  const showScene = useIdle();
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <a className="skipLink" href="#main">
+        Skip to content
+      </a>
       <CustomCursor />
-      <Scene />
+      {showScene && (
+        <ErrorBoundary>
+          <Suspense fallback={null}>
+            <Scene />
+          </Suspense>
+        </ErrorBoundary>
+      )}
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <About />
+        <Projects />
         <Skills />
         <Experience />
-        <Projects />
         <Contact />
       </main>
       <Footer />
-    </>
+    </MotionConfig>
   );
 }
 

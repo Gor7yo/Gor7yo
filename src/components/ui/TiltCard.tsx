@@ -1,6 +1,12 @@
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { useRef } from "react";
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import styles from "./TiltCard.module.css";
 
 export const TiltCard = ({
@@ -11,17 +17,18 @@ export const TiltCard = ({
   className?: string;
 }) => {
   const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const rx = useSpring(useTransform(y, [-0.5, 0.5], [10, -10]), {
+  const rx = useSpring(useTransform(y, [-0.5, 0.5], [6, -6]), {
     damping: 20,
   });
-  const ry = useSpring(useTransform(x, [-0.5, 0.5], [-10, 10]), {
+  const ry = useSpring(useTransform(x, [-0.5, 0.5], [-6, 6]), {
     damping: 20,
   });
 
-  const move = (e: React.MouseEvent) => {
-    if (!ref.current) return;
+  const move = (e: MouseEvent) => {
+    if (reduce || !ref.current) return;
     const r = ref.current.getBoundingClientRect();
     x.set((e.clientX - r.left) / r.width - 0.5);
     y.set((e.clientY - r.top) / r.height - 0.5);
