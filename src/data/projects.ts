@@ -37,15 +37,6 @@ export type FeaturedProject = {
   diagram?: Diagram;
 };
 
-export type CompactProject = {
-  slug: string;
-  title: string;
-  kind: string;
-  summary: string;
-  stack: string[];
-  links: ProjectLink[];
-};
-
 export const featuredProjects: FeaturedProject[] = [
   {
     slug: "stalzone-info",
@@ -260,91 +251,5 @@ export const featuredProjects: FeaturedProject[] = [
         },
       ],
     },
-  },
-];
-
-export const moreProjects: CompactProject[] = [
-  {
-    slug: "spotify-clone",
-    title: "Spotify Clone",
-    kind: "Fullstack · Client + API",
-    summary:
-      "Music app with sign-up and sign-in, top tracks and track search. The NestJS API issues JWT access and refresh tokens, supports user roles and proxies the Last.fm API with response caching.",
-    stack: [
-      "React",
-      "TypeScript",
-      "TanStack Query",
-      "Zustand",
-      "NestJS",
-      "Prisma",
-      "Passport",
-    ],
-    links: [
-      {
-        label: "Live site",
-        href: "https://spotify-frontend-rebuild.vercel.app",
-        kind: "live",
-      },
-      {
-        label: "Client",
-        href: "https://github.com/Gor7yo/Spotify-frontend-rebuild",
-        kind: "code",
-      },
-      {
-        label: "API",
-        href: "https://github.com/Gor7yo/Spotify-backend",
-        kind: "code",
-      },
-    ],
-  },
-  {
-    slug: "security-portal",
-    title: "Security Services Portal",
-    kind: "Frontend · Client portal",
-    summary:
-      "Frontend for a security company: service catalog, a price calculator driven by the API, an order form, a personal orders page and an admin panel behind protected routes.",
-    stack: ["React", "React Router", "Axios", "Context API"],
-    links: [
-      {
-        label: "Source",
-        href: "https://github.com/Gor7yo/Security-Frontend",
-        kind: "code",
-      },
-    ],
-  },
-  {
-    slug: "sirunyan-clone",
-    title: "Sirunyan Studio",
-    kind: "Frontend · Multi-page site",
-    summary:
-      "Responsive marketing site for a jewelry CAD studio: routed pages for services, portfolio, blog and about, with a team slider.",
-    stack: ["React", "React Router", "Swiper", "CSS"],
-    links: [
-      {
-        label: "Live site",
-        href: "https://sirunyan-clone.vercel.app",
-        kind: "live",
-      },
-      {
-        label: "Source",
-        href: "https://github.com/Gor7yo/Sirunyan-Clone",
-        kind: "code",
-      },
-    ],
-  },
-  {
-    slug: "fast-calculate",
-    title: "Fast Calculate",
-    kind: "Frontend · Utility app",
-    summary:
-      "Item and cost calculator: add items with quantity and price, toggle them on and off, get the total at once. Data persists in localStorage, with a light and dark theme.",
-    stack: ["React", "CSS", "localStorage"],
-    links: [
-      {
-        label: "Source",
-        href: "https://github.com/Gor7yo/Fast-Calculate",
-        kind: "code",
-      },
-    ],
   },
 ];

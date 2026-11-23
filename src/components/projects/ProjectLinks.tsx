@@ -6,13 +6,11 @@ import styles from "./ProjectLinks.module.css";
 export const ProjectLinks = ({
   links,
   project,
-  size = "md",
 }: {
   links: ProjectLink[];
   project: string;
-  size?: "sm" | "md";
 }) => (
-  <ul className={`${styles.links} ${size === "sm" ? styles.sm : ""}`}>
+  <ul className={styles.links}>
     {links.map((l) => (
       <li key={l.href}>
         <a

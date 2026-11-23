@@ -93,7 +93,6 @@ export const alsoUsed = [
   "Socket.IO",
   "LiveKit",
   "TanStack Query",
-  "Zustand",
   "Zod",
   "Telegram Mini Apps",
   "Jest",
