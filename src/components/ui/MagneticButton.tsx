@@ -9,8 +9,6 @@ type Props = {
   href?: string;
   variant?: "default" | "primary";
   onClick?: () => void;
-  /** File name for download links. */
-  download?: string;
   ariaLabel?: string;
 };
 
@@ -19,7 +17,6 @@ export const MagneticButton = ({
   href,
   variant = "default",
   onClick,
-  download,
   ariaLabel,
 }: Props) => {
   const ref = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
@@ -52,7 +49,6 @@ export const MagneticButton = ({
         href={href}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
-        download={download}
         aria-label={ariaLabel}
         onClick={(e) => {
           if (hash) {

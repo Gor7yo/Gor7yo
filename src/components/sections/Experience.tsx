@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-import { GraduationCap } from "lucide-react";
-import { education, experience } from "../../data/resume";
+import { experience } from "../../data/resume";
 import { SectionHeading } from "../ui/SectionHeading";
 import styles from "./Experience.module.css";
 
@@ -47,25 +46,6 @@ export const Experience = () => (
           </motion.li>
         ))}
       </ol>
-
-      <motion.div
-        className={styles.edu}
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <span className={styles.eduIcon} aria-hidden="true">
-          <GraduationCap size={22} />
-        </span>
-        <div className={styles.eduBody}>
-          <p className={styles.eduLabel}>Education</p>
-          <h3 className={styles.role}>{education.program}</h3>
-          <p className={styles.company}>@ {education.place}</p>
-          <Tags items={education.stack} label="Course topics" />
-        </div>
-        <span className={styles.period}>{education.period}</span>
-      </motion.div>
     </div>
   </section>
 );

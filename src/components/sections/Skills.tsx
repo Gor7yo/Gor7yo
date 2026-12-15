@@ -13,7 +13,6 @@ export const Skills = () => (
         index="03"
         label="Skills"
         id="skills-title"
-        intro="The stack I work with day to day, grouped the way I use it."
       >
         Technical <span className="textGradient">Skills</span>
       </SectionHeading>

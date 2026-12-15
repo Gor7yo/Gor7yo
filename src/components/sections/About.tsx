@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { highlights } from "../../data/resume";
+import { highlights, profile } from "../../data/resume";
 import { SectionHeading } from "../ui/SectionHeading";
 import styles from "./About.module.css";
 
@@ -11,8 +11,6 @@ const fade = {
     transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
-
-const AVAILABILITY = ["Open to work", "Can start within one month", "Open to relocation"];
 
 export const About = () => (
   <section id="about" className="section" aria-labelledby="about-title">
@@ -30,23 +28,22 @@ export const About = () => (
           viewport={{ once: true, margin: "-100px" }}
         >
           <p>
-            I'm a <strong>Fullstack Developer</strong> with 3+ years of commercial
-            freelance experience, building web applications end-to-end — from
-            requirements and architecture to <strong>production deployment</strong>.
+            I've worked with clients on <strong>Upwork</strong> since March 2024.
+            I build responsive dashboards with{" "}
+            <strong>React, Next.js and TypeScript</strong> and connect them to REST APIs.
           </p>
           <p>
-            I'm strongest in <strong>React / Next.js and TypeScript</strong> on the
-            frontend and <strong>Node.js / NestJS with PostgreSQL</strong> on the
-            backend. I'm used to owning projects solo, talking to clients directly
-            and delivering on deadlines.
+            On the backend, I work with <strong>Node.js, NestJS and PostgreSQL</strong>.
+            For STALZONE INFO, I used the official EXBO API to help players compare
+            current listings with past sales.
           </p>
           <p>
-            Now I'm looking to join a product team where I can grow and take
-            ownership of meaningful features.
+            I've spent about a year working with other developers on pull requests,
+            code reviews, debugging and basic tests.
           </p>
 
-          <ul className={styles.availability} aria-label="Availability">
-            {AVAILABILITY.map((a) => (
+          <ul className={styles.availability} aria-label="Location and availability">
+            {[profile.location, profile.status].map((a) => (
               <li key={a}>
                 <span className={styles.check} aria-hidden="true" />
                 {a}
@@ -57,7 +54,7 @@ export const About = () => (
 
         <motion.ul
           className={styles.stats}
-          aria-label="Results from my work"
+          aria-label="At a glance"
           variants={fade}
           initial="hidden"
           whileInView="show"
@@ -65,7 +62,6 @@ export const About = () => (
         >
           {highlights.map((s) => (
             <li key={s.label} className={styles.stat}>
-              {s.prefix && <span className={styles.statPrefix}>{s.prefix}</span>}
               <span className={styles.statValue}>{s.value}</span>
               <span className={styles.statLabel}>{s.label}</span>
             </li>

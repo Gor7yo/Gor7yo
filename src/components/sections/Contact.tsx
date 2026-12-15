@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Download, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, ContactRound, Mail, MapPin, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import { languages, profile } from "../../data/resume";
 import { GithubIcon } from "../ui/GithubIcon";
@@ -43,9 +43,15 @@ const CONTACTS: ContactRow[] = [
     href: profile.github,
   },
   {
+    icon: <ContactRound size={18} />,
+    label: "LinkedIn",
+    value: profile.name,
+    href: profile.linkedin,
+  },
+  {
     icon: <MapPin size={18} />,
     label: "Location",
-    value: `${profile.location} · ${profile.relocation}`,
+    value: `${profile.location} · ${profile.status}`,
   },
 ];
 
@@ -66,8 +72,8 @@ export const Contact = () => (
         >
           <p className={styles.ctaLead}>Have a role or a project in mind?</p>
           <p className={styles.ctaText}>
-            I can start within one month and I'm open to relocation. Email is the
-            fastest way to reach me.
+            I'm available for on-site work in Yerevan. Email me or get in touch
+            on LinkedIn.
           </p>
           <a className={styles.bigMail} href={`mailto:${profile.email}`}>
             {profile.email}
@@ -75,10 +81,13 @@ export const Contact = () => (
           </a>
           <div className={styles.actions}>
             <MagneticButton href={`mailto:${profile.email}`} variant="primary">
-              <Mail size={16} aria-hidden="true" /> Write an email
+              <Mail size={16} aria-hidden="true" /> Email me
             </MagneticButton>
-            <MagneticButton href={profile.cv.href} download={profile.cv.fileName}>
-              <Download size={16} aria-hidden="true" /> Download CV
+            <MagneticButton
+              href={profile.linkedin}
+              ariaLabel="LinkedIn profile (opens in a new tab)"
+            >
+              LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
             </MagneticButton>
           </div>
 

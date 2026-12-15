@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { Download, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { MouseEvent } from "react";
 import { profile } from "../../data/resume";
@@ -93,14 +93,6 @@ export const Navbar = () => {
 
           <ul className={styles.links}>{linkList("desktop")}</ul>
 
-          <a
-            className={styles.cv}
-            href={profile.cv.href}
-            download={profile.cv.fileName}
-          >
-            <Download size={14} aria-hidden="true" /> CV
-          </a>
-
           <button
             type="button"
             className={styles.burger}
@@ -124,14 +116,6 @@ export const Navbar = () => {
               transition={{ duration: 0.2 }}
             >
               <ul className={styles.sheetLinks}>{linkList("mobile")}</ul>
-              <a
-                className={styles.sheetCv}
-                href={profile.cv.href}
-                download={profile.cv.fileName}
-                onClick={() => setOpen(false)}
-              >
-                <Download size={16} aria-hidden="true" /> Download CV
-              </a>
             </motion.div>
           )}
         </AnimatePresence>

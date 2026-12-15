@@ -1,23 +1,33 @@
-<h1 align="center">Hi there, I'm Gor</h1>
+<h1 align="center">Hi, I'm Gor Serobyan</h1>
 
 <p align="center">
-  <b>Gor · Fullstack Developer</b><br>
-  React · Next.js · TypeScript · Node.js · NestJS · PostgreSQL<br>
-  3+ years of commercial freelance experience
+  <b>Full-Stack Software Engineer</b><br>
+  Yerevan, Armenia · Available on-site
+</p>
+
+<p align="center">
+  2+ years of commercial freelance experience · Upwork since March 2024<br>
+  I build dashboards, integrate REST APIs and automate workflows.
 </p>
 
 <p align="center">
   <a href="https://gor7yo.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-gor7yo.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white&labelColor=555555" alt="Portfolio"></a>
-  <a href="https://github.com/Gor7yo"><img src="https://img.shields.io/badge/GitHub-@Gor7yo-000000?style=for-the-badge&logo=github&logoColor=white&labelColor=555555" alt="GitHub"></a>
+  <a href="https://www.linkedin.com/in/gor2210/"><img src="https://img.shields.io/badge/LinkedIn-gor2210-0A66C2?style=for-the-badge&labelColor=555555" alt="LinkedIn"></a>
+  <a href="mailto:gorseroban85@gmail.com"><img src="https://img.shields.io/badge/Email-gorseroban85@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white&labelColor=555555" alt="Email"></a>
 </p>
 
 <hr>
 
-<h2 align="center">Connect</h2>
+<h2 align="center">STALZONE INFO</h2>
 
 <p align="center">
-  <a href="mailto:gorseroban85@gmail.com"><img src="https://img.shields.io/badge/Email-gorseroban85@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white&labelColor=555555" alt="Email"></a>
-  <a href="https://github.com/Gor7yo"><img src="https://img.shields.io/badge/GitHub-Gor7yo-000000?style=for-the-badge&logo=github&logoColor=white&labelColor=555555" alt="GitHub"></a>
+  I built a web app and a Telegram Mini App that track auction listings and past sales across four game regions using the official EXBO API.
+  Players can filter price history by item quality and upgrade level, then get a Telegram alert when a listing drops below their target price.
+</p>
+
+<p align="center">
+  <a href="https://stalzone-info.ru/">Live site</a> ·
+  <a href="https://github.com/Gor7yo/stalzone-info">Source code</a>
 </p>
 
 <hr>
@@ -25,25 +35,12 @@
 <h2 align="center">Tech Stack</h2>
 
 <p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,redux,html,css,tailwind&perline=8" alt="Frontend">
-  </a>
+  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,redux,nodejs,nestjs,express&perline=8" alt="TypeScript, JavaScript, React, Next.js, Redux, Node.js, NestJS and Express.js">
   <br><br>
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=nodejs,nestjs,postgres,mysql,docker,githubactions,git,github&perline=8" alt="Backend & DevOps">
-  </a>
+  <img src="https://skillicons.dev/icons?i=postgres,mysql,redis,prisma,git,docker,githubactions,nginx&perline=8" alt="PostgreSQL, MySQL, Redis, Prisma, Git, Docker, GitHub Actions and Nginx">
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB" alt="React">
-  <img src="https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white" alt="Next.js">
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Redux-764ABC?style=flat&logo=redux&logoColor=white" alt="Redux">
-  <img src="https://img.shields.io/badge/MobX-FF9955?style=flat&logo=mobx&logoColor=white" alt="MobX">
-  <img src="https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white" alt="Node.js">
-  <img src="https://img.shields.io/badge/NestJS-E0234E?style=flat&logo=nestjs&logoColor=white" alt="NestJS">
-  <img src="https://img.shields.io/badge/JWT-000000?style=flat&logo=jsonwebtokens&logoColor=white" alt="JWT">
-  <img src="https://img.shields.io/badge/WebRTC-333333?style=flat&logo=webrtc&logoColor=white" alt="WebRTC">
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white" alt="Docker">
+  I also work with MobX, TanStack Query, WebSockets, TypeORM and background queues.<br>
+  I use GitHub Actions for CI/CD and write basic tests with Jest and Vitest.
 </p>

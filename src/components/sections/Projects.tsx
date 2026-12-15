@@ -12,7 +12,6 @@ export const Projects = () => (
         index="02"
         label="Projects"
         id="projects-title"
-        intro="Real projects from my GitHub: what each one does, how it is built, and links to the live site and the source code."
       >
         Selected <span className="textGradient">Work</span>
       </SectionHeading>

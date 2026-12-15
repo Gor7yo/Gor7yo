@@ -31,3 +31,10 @@
   color: #0a0a0a;
   box-shadow: 0 15px 50px -10px var(--accent);
 }
+
+@media (max-width: 520px) {
+  .btn {
+    gap: 8px;
+    padding-inline: 14px;
+  }
+}

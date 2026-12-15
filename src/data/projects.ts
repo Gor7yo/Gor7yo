@@ -41,22 +41,19 @@ export const featuredProjects: FeaturedProject[] = [
   {
     slug: "stalzone-info",
     title: "STALZONE INFO",
-    kind: "Fullstack · Web + API + Telegram bot",
-    tagline: "Auction analytics site and Telegram Mini App for STALZONE players",
+    kind: "Full-Stack · Web + Telegram Mini App",
+    tagline: "Auction price history and Telegram alerts for STALZONE players",
     summary:
-      "Price history, a flipper and Telegram alerts built on the STALZONE API by EXBO. A Next.js frontend talks to a separate NestJS service that collects the auction into its own database. Unofficial fan project.",
+      "Players can compare asking prices with past sales and set a price alert for an item. The website and Telegram Mini App use the official EXBO API and cover four game regions.",
     facts: [
-      { value: "4", label: "game regions: RU · EU · NA · SEA" },
-      { value: "2", label: "repos: Next.js web + NestJS API" },
+      { value: "4", label: "regions · RU, EU, NA, SEA" },
+      { value: "2", label: "apps · web and Telegram" },
       { value: "Live", label: "running at stalzone-info.ru" },
     ],
     highlights: [
-      "Auction collector keeps its own database of lots and sale history, so the site, alerts and flipper don't burn the EXBO API quota. It reads the x-ratelimit headers and reserves budget for user requests.",
-      "Flipper finds lots below market price: 7-day median by quality and upgrade level, profit after the 5% fee, and a reliability score.",
-      "Sign-in through EXBO (OAuth 2.0 Authorization Code flow with state). Telegram bot alerts for price, flips and emissions; the Mini App recognises the user automatically.",
-      "Pro subscription with a 3-day trial and Tribute payments: webhook with signature verification and idempotency.",
-      "Admin panel with DAU/WAU/MAU, Pro and revenue metrics, user search, bans of any length and an action log.",
-      "Search that survives the wrong keyboard layout (rjvtnf finds «Комета») and a custom WebGL shader for the anomaly effect.",
+      "Built a NestJS service that collects auction listings and sales from EXBO and stores them in PostgreSQL.",
+      "Added price history views with filters for item quality and upgrade level so players can compare similar items.",
+      "Set up Telegram alerts that notify players when a listing falls below their chosen price.",
     ],
     stack: [
       "Next.js 16",

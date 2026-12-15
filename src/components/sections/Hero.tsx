@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Mail, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 import { profile } from "../../data/resume";
 import { GithubIcon } from "../ui/GithubIcon";
@@ -7,8 +7,8 @@ import { MagneticButton } from "../ui/MagneticButton";
 import styles from "./Hero.module.css";
 
 const ROLES = [
-  "Fullstack Developer",
-  "React / Node.js / TypeScript",
+  profile.role,
+  profile.stack,
   "Next.js / NestJS / PostgreSQL",
 ] as const;
 
@@ -95,9 +95,6 @@ export const Hero = () => {
             <MagneticButton href="#projects" variant="primary">
               View projects <ArrowRight size={16} aria-hidden="true" />
             </MagneticButton>
-            <MagneticButton href={profile.cv.href} download={profile.cv.fileName}>
-              <Download size={16} aria-hidden="true" /> Download CV
-            </MagneticButton>
             <MagneticButton href={profile.github} ariaLabel="GitHub profile (opens in a new tab)">
               <GithubIcon size={16} /> GitHub
             </MagneticButton>
@@ -105,8 +102,7 @@ export const Hero = () => {
 
           <motion.ul className={styles.meta} variants={fade} custom={5}>
             <li className={styles.metaItem}>
-              <MapPin size={14} aria-hidden="true" /> {profile.location} ·{" "}
-              {profile.relocation}
+              <MapPin size={14} aria-hidden="true" /> {profile.location}
             </li>
             <li>
               <a className={styles.metaItem} href={`mailto:${profile.email}`}>
