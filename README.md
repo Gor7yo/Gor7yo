@@ -18,20 +18,6 @@
 
 <hr>
 
-<h2 align="center">STALZONE INFO</h2>
-
-<p align="center">
-  I built a web app and a Telegram Mini App that track auction listings and past sales across four game regions using the official EXBO API.
-  Players can filter price history by item quality and upgrade level, then get a Telegram alert when a listing drops below their target price.
-</p>
-
-<p align="center">
-  <a href="https://stalzone-info.ru/">Live site</a> ·
-  <a href="https://github.com/Gor7yo/stalzone-info">Source code</a>
-</p>
-
-<hr>
-
 <h2 align="center">Tech Stack</h2>
 
 <p align="center">
